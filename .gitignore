@@ -1,0 +1,20 @@
+node_modules
+.env
+.env.*
+!.env.example
+.vercel
+*.log
+laporan-preview*.txt
+.jadwal-state
+.bukti-wa
+
+# Zip asli kiriman Lydia (isinya sudah diekstrak di docs/lydia-bot/)
+docs/lydia-bot/zip/
+
+# Python bytecode (kode Lydia di docs/lydia-bot/)
+__pycache__/
+*.pyc
+
+# Screenshot/gambar lepas di root: sering berisi nomor HP atau token. Simpan di luar repo.
+/*.png
+/*.jpg

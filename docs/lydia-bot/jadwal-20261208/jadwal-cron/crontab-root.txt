@@ -1,0 +1,6 @@
+*/5 * * * * flock -xn /tmp/stargate.lock -c '/usr/local/qcloud/stargate/admin/start.sh > /dev/null 2>&1 &'
+*/5 * * * * /root/.hermes/scripts/obsidian-sync.sh >> /var/log/aria-vault/cron.out 2>&1
+2,17,32,47 * * * * /root/.hermes/scripts/vault-cron-collect.sh
+*/3 * * * * /root/.hermes/scripts/hermes_guardian.sh
+15 5 * * * /root/kakao-platform/scripts/refresh.sh
+20 5 * * * /root/sawit-platform/scripts/refresh.sh

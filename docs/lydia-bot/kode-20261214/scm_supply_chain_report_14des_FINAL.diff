@@ -1,0 +1,314 @@
+--- a/scm_supply_chain_report.py
++++ b/scm_supply_chain_report.py
+@@ -121,6 +121,10 @@
+ # `AMBANG_PENUH <= % < 100`; di atas 100% sudah ditangani blok
+ # "Stock perlu diturunkan" sehingga tidak diulang.
+ AMBANG_PENUH = 90.0
++# Batas "stock tipis" untuk blok "Stock perlu dinaikkan": CPP dianggap kurang
++# bila hanya menopang kurang dari N hari barging plan. 5 hari dipilih agar
++# masih ada waktu menaikkan produksi sebelum barging berikutnya.
++AMBANG_STOK_HARI = 5.0
+ CAP_CPP    = {'LMO': 93, 'BMO 1&2': 94, 'SMO': 95, 'GMO': 96, 'BMO3': 97}
+ CAP_SUARAN = 98
+ # plan bulanan = RTC + PTC (baris di tab Plan)
+@@ -180,6 +184,20 @@
+     return ('−' + s) if n < 0 else '+' + s
+ 
+ 
++def k1s(v):
++    """INPUT ton -> SELALU 1 desimal bertanda: '−6,5' / '+0,2'.
++
++    Dipakai di BAGIAN 3 outlook barging. `k()` membulatkan ke kton bulat
++    sementara total memakai `k_signed()` (1 desimal untuk nilai kecil), jadi
++    satu baris bisa menulis '(−6 kton)' dan baris totalnya '(−6,5 kton)' —
++    pembaca menyimpulkan salah hitung padahal sumbernya sama.
++    """
++    if v is None:
++        return None
++    s = f"{abs(v) / 1000.0:.1f}".replace('.', ',')
++    return ('−' + s) if v < 0 else '+' + s
++
++
+ def hd(iso, with_year=False):
+     y, m, d = int(iso[:4]), int(iso[5:7]), int(iso[8:10])
+     return f"{d} {MON[m]} {y}" if with_year else f"{d} {MON[m]}"
+@@ -1349,6 +1367,11 @@
+     L.append("")
+     L.append("⛏️ *BAGIAN 2 · OUTLOOK COAL GETTING 2026*")
+     tot_cg = 0.0
++    # Total koreksi yang masuk ke outlook + hari-harinya. Dipakai untuk
++    # menyatakan ALASAN saat outlook berbeda dari Sheet/dashboard — laporan
++    # tidak boleh diam-diam berbeda (kontrak user).
++    _kor_outlook = 0.0
++    _kor_hari = set()
+     for s in SITES:
+         x = book.at(CG_CUM[s], '2026-12-31')
+         if x is None:
+@@ -1358,15 +1381,28 @@
+         # Outlook CG membawa angka yang sudah dinyatakan bukan aktual.
+         for _c in cg_corr:
+             if _c["site"] == s and _c["baru"] is not None:
+-                x += _c["baru"] - (_c["sheet"] or 0.0)
++                _dv = _c["baru"] - (_c["sheet"] or 0.0)
++                x += _dv
++                _kor_outlook += _dv
++                _kor_hari.add(_c["day"])
+         # Koreksi historis BMO 1&2 dari bulan SEBELUMNYA juga harus masuk.
+         # Bulan berjalan sudah ditangani cg_corr di atas — kalau dipakai
+         # _ytd_fix penuh, koreksi 1 Des terhitung dua kali (29,89 vs 29,85).
++        #
++        # Koreksi ini TERBUKTI sah, bukan sisa bug: pada 31 Okt, 14/20/21 Nov
++        # sel CG harian BMO 1&2 hanya berisi BMO 2 (mis. 31 Okt 36.490,00 =
++        # BMO 2 36.489,72) sementara BMO 1 (6.437,18) tidak ikut. Sheet-nya
++        # yang kurang, jadi outlook wajib memuat koreksi; dashboard yang
++        # membaca sheet apa adanya akan tampil 15,0 kton lebih rendah.
+         if s == "BMO 1&2" and _ytd_fix_prev:
+-            x += sum(_ytd_fix_prev.values())
++            _pv = sum(_ytd_fix_prev.values())
++            x += _pv
++            _kor_outlook += _pv
++            _kor_hari |= set(_ytd_fix_prev)
+         tot_cg += x
+         L.append(f"▪ {s} {mt(x)} Mt")
+     ytd_cg = 0.0
++    _ytd_raw = 0.0
+     for s in SITES:
+         # HARUS identik dengan rumus blok 3 di CG, kalau tidak dua YTD
+         # berbeda untuk periode yang sama (pembaca menyimpulkan salah hitung).
+@@ -1379,10 +1415,20 @@
+         _v = (book.at(CG_CUM[s], _vd) or 0.0)
+         if s == "BMO 1&2":
+             _v += sum(v for d, v in _ytd_fix.items() if d <= _vd)
++        _ytd_raw += _v
+         ytd_cg += round(_v / 1e6, 2) * 1e6
+     if tot_cg:
++        # Plan dari nilai BELUM dibulatkan. Memakai ytd_cg (yang sudah
++        # dibulatkan 2 desimal per site) membuat plan bergeser sampai
++        # 0,01 Mt hanya karena pembulatan tampilan.
+         L.append(f"*Total {mt(tot_cg)} Mt* _(YTD {mt(ytd_cg)} + plan "
+-                 f"{mt(tot_cg - ytd_cg)} Mt)_")
++                 f"{mt(tot_cg - _ytd_raw)} Mt)_")
++        if abs(_kor_outlook) >= 500:
++            _sheet_tot = sum((book.at(CG_CUM[s], '2026-12-31') or 0.0)
++                             for s in SITES)
++            L.append(f"_Koreksi OPTA {k1s(_kor_outlook)} kton pada "
++                     f"{len(_kor_hari)} hari (Sheet kurang BMO 1); "
++                     f"Sheet/dashboard {mt(_sheet_tot)} Mt._")
+ 
+     # --- BAGIAN 3 · OUTLOOK BARGING / SHIPMENT ---------------------------
+     L.append("")
+@@ -1410,10 +1456,13 @@
+         neg_sum += pen
+         rows.append((s, adj, fl, pen))
+     for s, adj, fl, pen in rows:
+-        tail = f" _({k(pen)} kton)_" if pen else ""
++        # 1 desimal di baris site DAN baris total. Sebelumnya site memakai
++        # k() (bulat) sedangkan total memakai k_signed() -> "(−6 kton)" vs
++        # "(−6,5 kton)" untuk angka yang sama.
++        tail = f" _({k1s(pen)} kton)_" if pen else ""
+         L.append(f"▪ {s} {mt(adj)} / {mt(adj + fl)} Mt{tail}")
+     if tb:
+-        tail = f" _({k_signed(neg_sum)} kton)_" if neg_sum else ""
++        tail = f" _({k1s(neg_sum)} kton)_" if neg_sum else ""
+         L.append(f"*Total {mt(tb)} / {mt(tsh)} Mt*{tail}")
+         L.append(f"_+ floating stock {mt(sum(FLOATING_STOCK.values()))} Mt "
+                  f"(shipment)_")
+@@ -1473,7 +1522,13 @@
+         series = {book.at(PITROM[s], d) for d in book.dates if d >= A}
+         flat = len(series) == 1
+         tail = " (tetap)" if flat else f" ({hd(lb)})"
+-        L.append(f"▪ {s} {k(v)} kton · {v / cap * 100:.0f}% kap.{tail}")
++        if v < 0:
++            # Sama seperti CPP negatif: tanpa persen kapasitas. Persentase
++            # negatif ("-1% kap.") tidak bermakna dan membuat baris ini
++            # terlihat seperti salah hitung, bukan peringatan.
++            L.append(f"▪ {s} *{k(v)} kton* 🔻{tail}")
++        else:
++            L.append(f"▪ {s} {k(v)} kton · {v / cap * 100:.0f}% kap.{tail}")
+     op_rom = book.at(PITROM_TOT, A)
+     cap_rom = sum(book.at(CAP_PITROM[s], '2026-12-31') or 0 for s in SITES)
+     if op_rom is not None and rom_close:
+@@ -1518,6 +1573,13 @@
+         L.append(f"📈 *CG harian* — bulan {MON[m]} sudah tutup buku, tidak ada sisa hari plan.")
+ 
+     # stock negatif
++    # Format 1 desimal (minus tipografis) dipakai DUA blok di bawah: CPP
++    # negatif dan Pit ROM negatif. Dulu fungsi ini didefinisikan di dalam
++    # `if neg:`, sehingga hari yang punya Pit ROM negatif TANPA CPP negatif
++    # melempar NameError dan seluruh laporan CS gagal terkirim.
++    def _satu_desimal(v):
++        return f"{v/1000:.1f}".replace('.', ',').replace('-', '−')
++
+     neg = []
+     for s in SITES:
+         for d in book.dates:
+@@ -1533,9 +1595,6 @@
+         # Nilai stock WAJIB tampil per site (gaya lama: "(−13,3 kton)").
+         # Pakai 1 desimal supaya penjumlahannya benar-benar sama dengan total
+         # (bulat 0 desimal: −13 + −7 = −20 ≠ −21).
+-        def _satu_desimal(v):
+-            # minus tipografis (U+2212) sesuai aturan format laporan
+-            return f"{v/1000:.1f}".replace('.', ',').replace('-', '−')
+         parts = [f"CPP {s} mulai *{hd(d)}* ({_satu_desimal(v)} kton)"
+                  for s, d, v in neg]
+         corr = sum(v for _, _, v in neg)
+@@ -1549,6 +1608,31 @@
+         L.append("▪ " + " & ".join(parts) +
+                  f" → barging {bln_txt} {k_signed(corr)} kton")
+ 
++    # Pit ROM negatif: peringatan terpisah. Dulu blok ini hanya memeriksa CPP,
++    # sehingga Pit ROM LMO yang minus sejak 14 Des (−6.240 t pada 24 Des)
++    # tidak pernah muncul padahal dashboard menandainya kritis.
++    # Nilai diambil dari hari akhir barging (sama dengan BAGIAN 4), dan TIDAK
++    # ikut dijumlahkan ke "→ barging ... kton" karena itu angka CPP.
++    _rom_neg = []
++    for s in SITES:
++        _cap = book.at(CAP_PITROM[s], '2026-12-31')
++        if not _cap:
++            continue
++        for d in book.dates:
++            if d <= A:
++                continue
++            x = book.at(PITROM[s], d)
++            if x is not None and x < 0:
++                _lb = book.last_barging(s)
++                _akhir = book.at(PITROM[s], _lb) if _lb else x
++                _rom_neg.append((s, d, _akhir if _akhir is not None else x))
++                break
++    if _rom_neg:
++        if not neg:
++            L.append("🔻 *Stock negatif*")
++        for s, d, v in _rom_neg:
++            L.append(f"▪ Pit ROM {s} mulai *{hd(d)}* ({_satu_desimal(v)} kton)")
++
+     # stock perlu diturunkan / dinaikkan
+     over = []
+     for s in SITES:
+@@ -1619,8 +1703,71 @@
+             else:
+                 L.append(f"▪ {_lbl} {_kd(x)} > kapasitas {_kd(cap)} kton mulai *{hd(d)}*"
+                          f"{_sisip} → perlu tambahan {d2(growth/1000)} kton/hari keluar")
++    # --- 2. Stock perlu dinaikkan (SELALU dicetak, aturan sama dgn dashboard)
++    # Sebelumnya blok ini hanya ada di cabang `else` dari `if over`, dan
++    # isinya selalu "Tidak ada" karena pemeriksaan stock rendah belum pernah
++    # dibuat. Sekarang diperiksa dua hal:
++    #   a. CPP rendah  : CPP di akhir barging > 0 dan < AMBANG_STOK_HARI hari
++    #      barging plan. Rata-rata plan dihitung HANYA dari hari yang punya
++    #      rencana barging > 0 (hari tanpa barging bukan kapasitas serap).
++    #   b. Pit ROM tipis: nilai terendah periode < plan CG harian (prorata).
++    #      Site dengan Pit ROM negatif dilewati — sudah masuk "Stock negatif".
++    L.append("")
++    L.append("⬆️ *Stock perlu dinaikkan*")
++
++    def _rb(v):
++        """ton bulat dengan pemisah ribuan titik: 21762 -> '21.762'."""
++        return f"{rnd(v):,}".replace(',', '.')
++
++    _naik_cpp, _naik_rom = [], []
++    for s in SITES:
++        _lb = book.last_barging(s)
++        if not _lb:
++            continue
++        _v = book.at(CPP[s], _lb)
++        if _v is None:
++            continue
++        if s == "BMO 1&2":
++            # CPP gabungan = CPP BMO + Suaran. Yang dinilai di sini adalah
++            # kemampuan stock menopang barging site itu, bukan kapasitas
++            # satu pile saja (label tetap "CPP BMO 1&2" = gabungan).
++            _v = _v + (book.at(SUARAN, _lb) or 0)
++        if _v <= 0:
++            continue
++        _tot_b = barg_plan.month(s, m) if barg_plan else None
++        if not _tot_b:
++            continue
++        _hari_b = [d for d in book.dates if d[:7] == A[:7]
++                   and (book.at(BARG_DAY[s], d) or 0) > 0]
++        _n_hari = len(_hari_b) or calendar.monthrange(y, m)[1]
++        _per_hari = _tot_b / _n_hari
++        if not _per_hari:
++            continue
++        _rasio = _v / _per_hari
++        if _rasio < AMBANG_STOK_HARI:
++            _naik_cpp.append((_rasio,
++                              f"▪ CPP {s} {_rb(_v)} t "
++                              f"(±{max(1, rnd(_rasio))} hari barging)"))
++    for s in SITES:
++        _cap = book.at(CAP_PITROM[s], '2026-12-31')
++        if not _cap:
++            continue
++        _ser = [(d, book.at(PITROM[s], d)) for d in book.dates if d >= A]
++        _ser = [(d, v) for d, v in _ser if v is not None]
++        if not _ser:
++            continue
++        _dmin, _vmin = min(_ser, key=lambda t: t[1])
++        if _vmin < 0:
++            continue            # sudah dilaporkan di blok "Stock negatif"
++        _pl_h = plan_r3.daily(s, m) if plan_r3 else None
++        if _pl_h and _vmin < _pl_h:
++            _naik_rom.append((_vmin / _pl_h,
++                              f"▪ Pit ROM {s} {_rb(_vmin)} t pada {hd(_dmin)}"))
++    _naik = sorted(_naik_cpp) + sorted(_naik_rom)
++    if _naik:
++        for _r, _baris in _naik:
++            L.append(_baris)
+     else:
+-        L.append("⬆️ *Stock perlu dinaikkan*")
+         L.append("▪ Tidak ada")
+ 
+     # --- PERINGATAN DINI: mendekati penuh (CPP & Pit ROM) -------------------
+@@ -1647,34 +1794,34 @@
+                     _pcts.append((d, x, x / cap * 100))
+             if not _pcts:
+                 continue
+-            # Tanggal pertama MELEWATI ambang (>=), dihitung hanya dari A ke depan
+-            # supaya peringatan berlaku untuk sisa bulan yang masih bisa diubah.
+-            _awal = next((d for d, x, pc in _pcts if d >= A and pc >= AMBANG_PENUH),
++            # Tanggal pertama MELEWATI ambang, dihitung hanya dari PROYEKSI
++            # (d > A). Hari aktual (d <= A) bukan proyeksi: memasukkannya
++            # membuat CPP SMO tampil "99% mulai 13 Des" padahal 99% itu angka
++            # nyata hari ini, bukan risiko yang masih bisa dicegah.
++            _awal = next((d for d, x, pc in _pcts if d > A and pc >= AMBANG_PENUH),
+                          None)
+             if _awal is None:
+                 continue
+-            # Nilai yang ditampilkan: di akhir barging bila ada (sama dengan
+-            # Bagian 3), kalau tidak nilai pada tanggal pertama melewati ambang.
+-            #
+-            # KONTRAK USER: "Site yang sudah > 100% tidak diulang di blok 90%".
+-            # Jadi site yang nilai akhirnya sudah lewat kapasitas dilewati di
+-            # sini — ia sudah dilaporkan blok "Stock perlu diturunkan" dengan
+-            # tanggal lewat yang lebih tegas.
+-            _lb = book.last_barging(s)
+-            _pakai = None
+-            for _d in (_lb, _awal):
+-                if _d:
+-                    _v = book.at(_tbl[s], _d)
+-                    if _v is not None:
+-                        _pakai = (_d, _v)
+-                        break
+-            if _pakai is None:
++            # Nilai WAJIB dari tanggal yang sama dengan "mulai ...". Dulu
++            # diambil dari akhir barging, sehingga satu baris memuat dua hari
++            # berbeda: "255,2 kton · 65% kap. mulai 13 Des" (255 itu 27 Des).
++            _v = book.at(_tbl[s], _awal)
++            if _v is None:
+                 continue
+-            _d, _v = _pakai
+             _pc = _v / cap * 100
+             # >100% sudah dilaporkan blok "Stock perlu diturunkan" -> jangan ulang.
+             if _pc > 100:
+                 continue
++            # Site yang MASIH akan melewati kapasitas juga sudah punya baris
++            # tegas di blok itu (lengkap dengan tanggal & laju kenaikan).
++            # Mengulangnya di sini membuat CPP BMO muncul dua kali dengan dua
++            # tanggal berbeda dan pembaca mengira itu dua masalah.
++            #
++            # HANYA untuk CPP: `over` diisi dari CPP saja. Tanpa syarat ini,
++            # Pit ROM milik site yang CPP-nya kelebihan ikut hilang dari blok
++            # ≥90% padahal Pit ROM-nya sendiri belum tentu bermasalah.
++            if _nm == "CPP" and s in {o[0] for o in over}:
++                continue
+             _hampir.append((_pc, f"▪ {_nm} {_lbl_site} {_kd(_v)} kton · "
+                                  f"{_pc:.0f}% kap. mulai {hd(_awal)}"))
+     if _hampir:

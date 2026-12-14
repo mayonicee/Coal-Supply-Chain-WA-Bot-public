@@ -1,0 +1,92 @@
+[
+  {
+    "no": "1",
+    "nama": "scm_supply_chain_report.py",
+    "baris": 1827,
+    "char": 79296,
+    "byte": 79739,
+    "diubah": "2026-12-07 16:13:17",
+    "sha256": "f0c225c40b10a229348bd3e2dd9d7b0c2916c1e02ef9fabbe78d98c35cd855ee",
+    "isi": "Penyusun pesan CG & CS. Berisi load_book, resolve_A, Book (at, last_barging, plan_month), CG_CUM/BARG_DAY/CPP/PITROM, _blok, Total, footer, na_alasan, _kode_na, _vdate, _shown/_pct/_n1/k/d2/mt/k_signed."
+  },
+  {
+    "no": "2",
+    "nama": "scm_completeness.py",
+    "baris": 476,
+    "char": 18717,
+    "byte": 18750,
+    "diubah": "2026-12-07 09:40:07",
+    "sha256": "3e49d077e383927ae3479b548397067df4afbfd81c35300c4709e382d9a37612",
+    "isi": "9 pemeriksaan kelengkapan (cek_1..cek_9 + asses)."
+  },
+  {
+    "no": "3",
+    "nama": "scm_pipeline.py",
+    "baris": 1345,
+    "char": 56362,
+    "byte": 56556,
+    "diubah": "2026-12-07 16:27:21",
+    "sha256": "6ede0300969b745664b1750bea82348065d3c12d2a88263829f172f76a190574",
+    "isi": "Dispatch 5 sesi x 2 peran, gerbang harian ops_sent_session, idempotensi sent_keys, arsip, _baris_status, _daftar_kurang, _catatan_awam, fetch_clickup_robust, _mulai_rawlog/_simpan_rawlog."
+  },
+  {
+    "no": "4",
+    "nama": "clickup_source.py",
+    "baris": 195,
+    "char": 6257,
+    "byte": 6257,
+    "diubah": "2026-12-04 16:08:31",
+    "sha256": "d3ee2a28bddf85e0a1e332a5af5f8dd6af31fd0a72f3114d32ec39371b0cb325",
+    "isi": "Sumber task ClickUp: PINNED 11 ID + parent dari task prioritas urgent."
+  },
+  {
+    "no": "5",
+    "nama": "scm_audit_fix.py",
+    "baris": 527,
+    "char": 22133,
+    "byte": 22159,
+    "diubah": "2026-12-07 14:29:25",
+    "sha256": "ecb429faaf69e664749a85294d2129a084a0da5c45a2c7d160fb035b12112612",
+    "isi": "Audit sel Sheet vs OPTA: fetch_opta_series/_raw, fetch_cg_p3, fetch_opta_status, audit_cg, audit_cg_bmo, audit_barging, _has_data, _id, _col_letters, _alamat."
+  },
+  {
+    "no": "6",
+    "nama": "scm_opta_plan.py",
+    "baris": 581,
+    "char": 22881,
+    "byte": 22916,
+    "diubah": "2026-12-04 08:12:08",
+    "sha256": "3aceb28c43f3093fb9cb1d308f243fbe79b00f158ee8923b8e1e11a08d3ed6c2",
+    "isi": "Klien Metabase + plan R3MMP (load_plan, load_barging_plan, PlanR3MMP.daily/mtd/ytd). DB_OLAP_OPTA = 15."
+  },
+  {
+    "no": "7a",
+    "nama": "scm_env.py",
+    "baris": 65,
+    "char": 2317,
+    "byte": 2319,
+    "diubah": "2026-12-04 16:08:17",
+    "sha256": "957b86e00d3243a83e71344406bed862d72dfc3fdab97ff751fa75bb057077f1",
+    "isi": "Pembaca /root/.hermes/.env (require/get). Diimpor scm_supply_chain_report & clickup_source & scm_opta_plan."
+  },
+  {
+    "no": "7b",
+    "nama": "gcreds.py",
+    "baris": 294,
+    "char": 11180,
+    "byte": 11194,
+    "diubah": "2026-11-26 09:22:24",
+    "sha256": "dfd06edf86b775cfc090c9a73c87f304362b1ef6c1cc90ddbabecec243df9a5e",
+    "isi": "Kredensial Google Sheets via service account + build service. Dipakai load_book."
+  },
+  {
+    "no": "8",
+    "nama": "scm_rawlog.py",
+    "baris": 143,
+    "char": 4953,
+    "byte": 4958,
+    "diubah": "2026-12-07 16:11:50",
+    "sha256": "89168107adca16614156232f5578f08d11c9efaedab0e6163abb97d0b208b961",
+    "isi": "BARU 7 Des 2026 — penangkap hasil mentah Metabase & ClickUp + K1, dipakai permintaan Anda agar tiap laporan menyimpan payload aslinya."
+  }
+]

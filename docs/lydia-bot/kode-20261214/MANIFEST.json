@@ -1,0 +1,156 @@
+[
+  {
+    "folder": "kode",
+    "file": "scm_supply_chain_report.py",
+    "byte": 86693,
+    "sha256": "260d5d1824a05994f163e10fefc40e6ffcc95a34f46fd04c3fa641f9dcc6a993",
+    "diubah": "2026-12-14 13:24"
+  },
+  {
+    "folder": "kode",
+    "file": "scm_completeness.py",
+    "byte": 19750,
+    "sha256": "dea40bdbbfb68c9d09b7104b4fddc4808501bc14d422d613bee99cd15272a41e",
+    "diubah": "2026-12-10 10:58"
+  },
+  {
+    "folder": "kode",
+    "file": "scm_pipeline.py",
+    "byte": 56556,
+    "sha256": "6ede0300969b745664b1750bea82348065d3c12d2a88263829f172f76a190574",
+    "diubah": "2026-12-07 16:27"
+  },
+  {
+    "folder": "kode",
+    "file": "clickup_source.py",
+    "byte": 6257,
+    "sha256": "d3ee2a28bddf85e0a1e332a5af5f8dd6af31fd0a72f3114d32ec39371b0cb325",
+    "diubah": "2026-12-04 16:08"
+  },
+  {
+    "folder": "kode",
+    "file": "scm_audit_fix.py",
+    "byte": 22159,
+    "sha256": "ecb429faaf69e664749a85294d2129a084a0da5c45a2c7d160fb035b12112612",
+    "diubah": "2026-12-07 14:29"
+  },
+  {
+    "folder": "kode",
+    "file": "scm_opta_plan.py",
+    "byte": 22916,
+    "sha256": "3aceb28c43f3093fb9cb1d308f243fbe79b00f158ee8923b8e1e11a08d3ed6c2",
+    "diubah": "2026-12-04 08:12"
+  },
+  {
+    "folder": "kode",
+    "file": "scm_env.py",
+    "byte": 2319,
+    "sha256": "957b86e00d3243a83e71344406bed862d72dfc3fdab97ff751fa75bb057077f1",
+    "diubah": "2026-12-04 16:08"
+  },
+  {
+    "folder": "kode",
+    "file": "gcreds.py",
+    "byte": 11194,
+    "sha256": "dfd06edf86b775cfc090c9a73c87f304362b1ef6c1cc90ddbabecec243df9a5e",
+    "diubah": "2026-11-26 09:22"
+  },
+  {
+    "folder": "kode",
+    "file": "scm_rawlog.py",
+    "byte": 4958,
+    "sha256": "89168107adca16614156232f5578f08d11c9efaedab0e6163abb97d0b208b961",
+    "diubah": "2026-12-07 16:11"
+  },
+  {
+    "folder": "kode",
+    "file": "scm_snapshot.py",
+    "byte": 15154,
+    "sha256": "b362760de7f262404acf359921a9f7e755757bc81f6747c214648d388f54bd2d",
+    "diubah": "2026-12-10 10:57"
+  },
+  {
+    "folder": "kode",
+    "file": "scm_ringkasan_harian.py",
+    "byte": 3976,
+    "sha256": "887d07ff55a7befd8b3a43b70cf21af4237d8011dfd060c10cf600aba0214447",
+    "diubah": "2026-12-07 15:45"
+  },
+  {
+    "folder": "kode",
+    "file": "scm_parity_check.py",
+    "byte": 6827,
+    "sha256": "e1e7a01d9a91724ec4802e3650b9d56c9b855207f81eba2bad37170d6817aeec",
+    "diubah": "2026-12-03 08:02"
+  },
+  {
+    "folder": "kode/tes",
+    "file": "_uji_final.py",
+    "byte": 18145,
+    "sha256": "bf367c471d54a981049f00876907750ba7e60db6f50a5dd00ff7405bd496f998",
+    "diubah": "2026-12-07 14:56"
+  },
+  {
+    "folder": "kode/tes",
+    "file": "_uji_slot.py",
+    "byte": 13281,
+    "sha256": "5cbaf5296dc846d5bfe86ff8d26157e43319e2070406988335a3faa69e08bc75",
+    "diubah": "2026-12-07 14:56"
+  },
+  {
+    "folder": "kode/tes",
+    "file": "_uji_v2.py",
+    "byte": 20086,
+    "sha256": "d0a86a5b8d18ee04fb4ef1b8ffe60560eef411894d7d395422775cdca18dc972",
+    "diubah": "2026-12-07 14:56"
+  },
+  {
+    "folder": "kode/tes",
+    "file": "_uji_kontrak2.py",
+    "byte": 10997,
+    "sha256": "9537459bd00377d87ede854416b45390a83c7fa9714cb058d438b02b9c3e98d9",
+    "diubah": "2026-12-07 14:56"
+  },
+  {
+    "folder": "kode/tes",
+    "file": "_uji_kontrak3.py",
+    "byte": 13241,
+    "sha256": "51f8a779fae7377ff882217413d9d290d07692f83d619dbf3a9a0f7095aab4bd",
+    "diubah": "2026-12-14 12:02"
+  },
+  {
+    "folder": "kode/tes",
+    "file": "_reg_audit.py",
+    "byte": 8091,
+    "sha256": "85bba9189fc34bc7f02ba40db15e816e7735a368bcc7582b9c1ad95e66946698",
+    "diubah": "2026-12-07 14:56"
+  },
+  {
+    "folder": "kode/tes",
+    "file": "_uji_h1.py",
+    "byte": 5159,
+    "sha256": "fdece708f135db26ef55d32cb696bfc80f60311a2dced8dbeaaf6dcb189a8d2d",
+    "diubah": "2026-12-07 14:58"
+  },
+  {
+    "folder": "kode/tes",
+    "file": "_uji_bmo.py",
+    "byte": 27779,
+    "sha256": "80bb0f25535a0dcadf0a74490f83d7cf4ef4584ee80753c48ccc19091c512753",
+    "diubah": "2026-12-07 14:58"
+  },
+  {
+    "folder": "kode/tes",
+    "file": "_uji_e2e_v2.py",
+    "byte": 7549,
+    "sha256": "1bda7aa9a2b86cef15384c6c10d6f02c6aefd47c790bd5480bedc1760b104eb3",
+    "diubah": "2026-12-07 14:56"
+  },
+  {
+    "folder": "kode/tes",
+    "file": "_uji_pitrom_neg.py",
+    "byte": 5894,
+    "sha256": "61a3caabfc64c717eb192e7bc12053620d03cd84ad8b736ade5500c5ffe18ecb",
+    "diubah": "2026-12-14 13:21"
+  }
+]

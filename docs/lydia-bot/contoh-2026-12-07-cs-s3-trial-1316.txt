@@ -1,0 +1,73 @@
+📊 *Monitoring Coal Supply Chain 2026 – All Site (As of 7 Des 2026)*
+🗓️ _Aktual s.d. 6 Des · Plan R3MMP 7 Des–31 Des_
+
+⛏️ *BAGIAN 1 · OUTLOOK COAL GETTING 2026*
+▪ LMO 6,46 Mt
+▪ BMO 1&2 12,92 Mt
+▪ BMO3 0,97 Mt
+▪ SMO 4,25 Mt
+▪ GMO 7,80 Mt
+*Total 32,40 Mt* _(YTD 30,24 + plan 2,16 Mt)_
+
+🚢 *BAGIAN 2 · OUTLOOK BARGING/SHIPMENT 2026*
+▪ LMO 6,39 / 6,42 Mt
+▪ BMO 1&2 12,98 / 13,10 Mt
+▪ BMO3 0,99 / 1,02 Mt _(−10 kton)_
+▪ SMO 4,10 / 4,13 Mt
+▪ GMO 7,83 / 7,91 Mt _(−14 kton)_
+*Total 32,28 / 32,57 Mt* _(−24 kton)_
+_+ floating stock 0,28 Mt (shipment)_
+
+📦 *BAGIAN 3 · OUTLOOK STOCK*
+🏭 *1. Stockpile CPP (akhir barging)*
+▪ LMO 257 kton · 53% kap. (29 Des)
+▪ BMO 1&2 213 kton · 52% kap. (29 Des)
+   ↳ CPP BMO 129 kton · 144% 🔺 · Suaran 84 kton · 26%
+▪ BMO3 *−10 kton* 🔻 (27 Des)
+▪ SMO 182 kton · 47% kap. (27 Des)
+▪ GMO *−14 kton* 🔻 (29 Des)
+*Total: opening 895 kton (6 Des) → closing 628 kton* · 41% kap.
+
+⛰️ *2. Pit ROM (akhir barging)*
+▪ LMO 29 kton · 9% kap. (29 Des)
+▪ BMO 1&2 694 kton · 30% kap. (29 Des)
+▪ BMO3 tanpa Pit ROM
+▪ SMO 32 kton · 85% kap. (27 Des)
+▪ GMO 42 kton · 40% kap. (tetap)
+*Total: opening 940 kton (6 Des) → closing 798 kton* · 29% kap.
+
+⚠️ *BAGIAN 4 · ISSUE*
+📈 *CG harian untuk kejar plan Des* (sisa 25 hari)
+▪ LMO on track (+29 kton)
+▪ BMO 1&2 on track (+6 kton)
+▪ BMO3 on track (+2 kton)
+▪ SMO on track (+9 kton)
+▪ GMO on track (+6 kton)
+*Total: 81,98 → 79,88 kton/hari (−2,1)*
+🔻 *Stock negatif*
+▪ CPP BMO3 mulai *21 Des* (−10,2 kton) & CPP GMO mulai *26 Des* (−13,9 kton) → barging Des −24 kton
+⬇️ *Stock perlu diturunkan*
+▪ CPP BMO 91,6 > kapasitas 90,0 kton mulai *19 Des* _(sudah ≥90% sejak 17 Des, 91,3% kap.)_ → naikkan hauling BinSua 43,54 → ≥ 48,25 kton/hari
+
+📋 *BAGIAN 5 · CRITICAL ACTIVITY (CLICKUP)*
+_⛔ overdue · ⏳ in progress · 🗓️ to do_
+⛔ PPN: Land Acquisition (1.2 Mio Ton 2026) · BMO 1&2 · BMO 1 · due 31 Mar
+⛔ Opening Pit PN · BMO3 · BMO 3 · due 31 Mei
+⛔ PPKH 10.3 Area PNPS · BMO3 · License · due 30 Jun
+⛔ Public Road Diversion · GMO · due 27 Jul
+⛔ Release PPKH 8.5 · BMO 1&2 · License · due 31 Agu
+⛔ Approval AMDAL GMO · GMO · License · due 15 Sep
+⛔ Finishing Pit S2 mining (finish 2026) · BMO3 · BMO 3 · due 30 Sep
+⛔ [AMDAL] add GMO · GMO · MCS · due 30 Sep
+⛔ Approval TORA Permit · GMO · License · due 30 Sep
+⛔ Finishing Pit C2HU (B06-B17) · SMO · due 15 Nov
+⛔ Kebutuhan Manpower MTL (Double Trailer) · BMO 1&2 · due 30 Nov
+⏳ Road to 12.5 Mio Ton Coal Hauling Bin 8 · BMO 1&2 · BMO 2 · due 31 Des
+⏳ Road DIversion Permit · GMO · License · due 31 Des
+🗓️ [DELH] Road Divers GMO · GMO · MCS · due 15 Des
+
+🔗 Dashboard: https://monitoring-coal-supply-chain-26.vercel.app
+📁 _Sumber: Google Sheet Simulasi supply chain harian 2026 (auto-fill OPTA) · data s.d. 6 Des · sync 2026-12-07 13:15:14 WITA · dihitung 07 Des 13:16 WITA_
+
+
+✅ Data lengkap: akan diteruskan ke Mining Operations pukul 13:30

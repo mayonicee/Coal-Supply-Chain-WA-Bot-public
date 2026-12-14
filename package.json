@@ -1,0 +1,25 @@
+{
+  "name": "coal-supply-chain-wa-bot",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "description": "Bot & laporan WhatsApp terjadwal (CG & CS) — dipisah dari dashboard Monitoring Coal Supply Chain",
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "test": "tsx --test tests/*.test.ts",
+    "build": "tsc --noEmit && tsx --test tests/*.test.ts",
+    "wa:check-data": "tsx scripts/check-data.ts",
+    "wa:jadwal": "tsx scripts/wa-jadwal.ts",
+    "wa:cg-preview": "tsx scripts/wa-jadwal.ts preview cg",
+    "wa:cs-preview": "tsx scripts/wa-jadwal.ts preview cs",
+    "wa:simulasi": "tsx scripts/wa-jadwal.ts simulasi"
+  },
+  "dependencies": {
+    "xlsx": "https://cdn.sheetjs.com/xlsx-0.20.3/xlsx-0.20.3.tgz"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.5",
+    "tsx": "^4.23.15",
+    "typescript": "^5.7.2"
+  }
+}

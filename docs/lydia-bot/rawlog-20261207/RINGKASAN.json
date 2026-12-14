@@ -1,0 +1,46 @@
+[
+  {
+    "berkas": "2026-12-07_cg_set-hari-ini_s1.json",
+    "byte": 1205530,
+    "sha256": "674ea3fe1c5dbf2d4dfbb06237aa19807233f41dfe3bd8c55ba9c816f17f0e7d",
+    "meta": {
+      "part": "CG",
+      "peran": "set-hari-ini",
+      "session": 1,
+      "tanggal_laporan": "2026-12-07",
+      "jam_jalan_wita": "2026-12-07 16:15:07"
+    },
+    "K1": "2026-12-07 16:10:02 WITA",
+    "n_query": 15,
+    "n_query_unik": 13,
+    "total_baris": 6372,
+    "clickup_n_task": [
+      14
+    ],
+    "clickup_err": [
+      null
+    ]
+  },
+  {
+    "berkas": "2026-12-07_cs_set-hari-ini_s1.json",
+    "byte": 1205530,
+    "sha256": "6a7e762260729ce08d34766d98cc4d7cff95cced7e7a2c29a2c467e9fa2ddeec",
+    "meta": {
+      "part": "CS",
+      "peran": "set-hari-ini",
+      "session": 1,
+      "tanggal_laporan": "2026-12-07",
+      "jam_jalan_wita": "2026-12-07 16:15:43"
+    },
+    "K1": "2026-12-07 16:10:02 WITA",
+    "n_query": 15,
+    "n_query_unik": 13,
+    "total_baris": 6372,
+    "clickup_n_task": [
+      14
+    ],
+    "clickup_err": [
+      null
+    ]
+  }
+]

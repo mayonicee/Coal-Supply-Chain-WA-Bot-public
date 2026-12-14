@@ -1,0 +1,15 @@
+{
+  "name": "wa-apps-script",
+  "private": true,
+  "type": "module",
+  "description": "Build & tes Apps Script laporan WA CG & CS: lydia (port Lydia Bot, dipasang) + versi-kode (arsip v1)",
+  "scripts": {
+    "build": "node build.mjs",
+    "test": "node build.mjs && tsx --test test/*.test.ts",
+    "test:lydia": "node build.mjs && node lydia/test/semua.mjs"
+  },
+  "devDependencies": {
+    "esbuild": "0.24.2",
+    "hyperformula": "2.7.1"
+  }
+}

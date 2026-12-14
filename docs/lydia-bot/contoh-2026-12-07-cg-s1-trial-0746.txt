@@ -1,0 +1,54 @@
+📊 *Monitoring Coal Supply Chain 2026 – All Site (As of 7 Des 2026)*
+🗓️ _Aktual s.d. 6 Des · Plan R3MMP 7 Des–31 Des_
+📌 *BAGIAN 1 · ACHIEVEMENT PRODUKSI*
+*1. Coal Getting Daily* _kton_
+▪ LMO 12,1/5,7 · 212% (OPTA)
+▪ BMO 1&2 n/a/40,4 · n/a
+▪ BMO3 n/a/0,6 · n/a
+▪ SMO n/a/14,6 · n/a
+▪ GMO 22,0/20,7 · 106% (OPTA)
+▪ *Total: 34,1 dari site yang tersedia*
+_n/a: BMO 1&2: belum dikirim site ke OPTA · BMO3: belum dikirim site ke OPTA · SMO: ada di OPTA, menunggu sync Sheet_
+*2. Coal Getting MTD s.d. 5 Des* _kton_
+▪ LMO 39/23 · 170%
+▪ BMO 1&2 208/202 · 103%
+▪ BMO3 3/2 · 150%
+▪ SMO 78/73 · 107%
+▪ GMO 43/41 · 105%
+▪ *Total: 371,0/341,0 · 109%*
+_Hari terverifikasi per site: LMO 4 Des · BMO 1&2 5 Des · BMO3 4 Des · SMO 5 Des · GMO 2 Des_
+*3. Coal Getting YTD* _Mt_
+▪ LMO 6,30/5,68 · 111%
+▪ BMO 1&2 11,73/12,27 · 96%
+▪ BMO3 0,94/1,03 · 91%
+▪ SMO 3,85/4,19 · 92%
+▪ GMO 7,21/6,94 · 104%
+▪ *Total: 30,03/30,11 · 100%*
+_Aktual & plan s.d. hari terverifikasi per site (maks 6 Des). Plan YTD = OPTA R3MMP Pit to CPP + ROM to CPP, prorata bulanan._
+*4. Coal Hauling Daily* _kton_
+▪ BUMA 27,1/22,7 · 119%
+▪ MTL 19,1/18,5 · 103%
+▪ *Total: 46,2/41,2 · 112%*
+*5. Coal Hauling BinSua MTD* _kton_
+▪ BUMA 154/136 · 113%
+▪ MTL 107/111 · 96%
+▪ *Total: 261,0/247,0 · 106%*
+*6. Coal Barging Daily* _kton_
+▪ LMO 19,4/3,5 · 554%
+▪ BMO 1&2 46,0/42,3 · 109%
+▪ BMO3 n/a/1,2 · n/a
+▪ SMO n/a/13,1 · n/a
+▪ GMO 26,0/22,6 · 115%
+▪ *Total: 91,4 dari site yang tersedia*
+_n/a: BMO3: belum dikirim site ke OPTA · SMO: belum dikirim site ke OPTA_
+*7. Coal Barging MTD* _kton_
+▪ LMO 75/21 · 357%
+▪ BMO 1&2 263/254 · 104%
+▪ BMO3 n/a/7 · n/a
+▪ SMO n/a/79 · n/a
+▪ GMO 148/135 · 110%
+▪ *Total: 486,0 dari site yang tersedia*
+_n/a: BMO3: belum dikirim site ke OPTA · SMO: belum dikirim site ke OPTA_
+
+🔗 Dashboard: https://monitoring-coal-supply-chain-26.vercel.app
+📁 _Sumber: Google Sheet Simulasi supply chain harian 2026 (auto-fill OPTA) · data s.d. 6 Des · sync 2026-12-07 07:40:07 WITA · dihitung 07 Des 07:46 WITA_

@@ -1,0 +1,63 @@
+{
+  "dibuat": "2026-12-08 08:25:46 WITA",
+  "load_book_mulai": "2026-12-08 08:24:49",
+  "load_book_selesai": "2026-12-08 08:24:52",
+  "sync_k1": "2026-12-08 08:20:07 WITA",
+  "cg_last": "2026-12-06",
+  "jumlah_kolom_tanggal": 94,
+  "baris_skenario0": 140,
+  "baris_plan": 110,
+  "baris_sync_log": 686,
+  "cache_sebelum": [
+    {
+      "berkas": "opta_r3mmp_2026.json",
+      "sha256": "96fb05a3c77ae6ed2740e270d4fe57f55097c3f4e9aedb7b76500c809fe4e76c",
+      "mtime": "2026-12-08T07:46:12"
+    },
+    {
+      "berkas": "opta_r3mmp_2026_barg.json",
+      "sha256": "8bb7a02ba4ddae928c58b278baf8cbdfebaf1bf2d6f13c4940dc283ac0925cfb",
+      "mtime": "2026-12-08T07:46:11"
+    }
+  ],
+  "cache_sesudah": [
+    {
+      "berkas": "opta_r3mmp_2026.json",
+      "sha256": "96fb05a3c77ae6ed2740e270d4fe57f55097c3f4e9aedb7b76500c809fe4e76c",
+      "mtime": "2026-12-08T07:46:12"
+    },
+    {
+      "berkas": "opta_r3mmp_2026_barg.json",
+      "sha256": "8bb7a02ba4ddae928c58b278baf8cbdfebaf1bf2d6f13c4940dc283ac0925cfb",
+      "mtime": "2026-12-08T07:46:11"
+    }
+  ],
+  "hasil": {
+    "CG": {
+      "len": 1690,
+      "err": null,
+      "rawlog": {
+        "path": "/root/lydia-export/run-sama/2026-12-08_run2_rawlog_CG.json",
+        "n_sql": 16,
+        "n_clickup": 1,
+        "bytes": 1212441
+      },
+      "now_dipakai": "2026-12-08 08:24:52 WITA",
+      "now_iso": "2026-12-08T08:24:52.362660+08:00",
+      "tanggal_A": "2026-12-08 08:20:07 WITA"
+    },
+    "CS": {
+      "len": 2755,
+      "err": null,
+      "rawlog": {
+        "path": "/root/lydia-export/run-sama/2026-12-08_run2_rawlog_CS.json",
+        "n_sql": 16,
+        "n_clickup": 1,
+        "bytes": 1212441
+      },
+      "now_dipakai": "2026-12-08 08:25:18 WITA",
+      "now_iso": "2026-12-08T08:25:18.792708+08:00",
+      "tanggal_A": "2026-12-08 08:20:07 WITA"
+    }
+  }
+}

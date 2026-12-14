@@ -1,0 +1,48 @@
+{
+  "r3mmp_sebelum": [
+    {
+      "berkas": "opta_r3mmp_2026.json",
+      "sha256": "96fb05a3c77ae6ed2740e270d4fe57f55097c3f4e9aedb7b76500c809fe4e76c",
+      "mtime": "2026-12-08T07:46:12"
+    },
+    {
+      "berkas": "opta_r3mmp_2026_barg.json",
+      "sha256": "8bb7a02ba4ddae928c58b278baf8cbdfebaf1bf2d6f13c4940dc283ac0925cfb",
+      "mtime": "2026-12-08T07:46:11"
+    }
+  ],
+  "r3mmp_sesudah": [
+    {
+      "berkas": "opta_r3mmp_2026.json",
+      "sha256": "96fb05a3c77ae6ed2740e270d4fe57f55097c3f4e9aedb7b76500c809fe4e76c",
+      "mtime": "2026-12-08T07:46:12"
+    },
+    {
+      "berkas": "opta_r3mmp_2026_barg.json",
+      "sha256": "8bb7a02ba4ddae928c58b278baf8cbdfebaf1bf2d6f13c4940dc283ac0925cfb",
+      "mtime": "2026-12-08T07:46:11"
+    }
+  ],
+  "hasil": {
+    "CG": {
+      "len": 1743,
+      "err": null,
+      "rawlog": {
+        "path": "/root/lydia-export/run-sama/2026-12-08_run-sama_rawlog_CG.json",
+        "n_sql": 17,
+        "n_clickup": 1,
+        "bytes": 1214816
+      }
+    },
+    "CS": {
+      "len": 2758,
+      "err": null,
+      "rawlog": {
+        "path": "/root/lydia-export/run-sama/2026-12-08_run-sama_rawlog_CS.json",
+        "n_sql": 17,
+        "n_clickup": 1,
+        "bytes": 1214816
+      }
+    }
+  }
+}
